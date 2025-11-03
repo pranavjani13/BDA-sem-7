@@ -1,0 +1,52 @@
+# Launch Hive shell
+hive
+
+# Create database
+CREATE DATABASE bda;
+
+# Use database
+USE bda;
+
+# Create managed table
+CREATE TABLE employees(
+    emp_id INT,
+    name STRING,
+    age INT,
+    salary FLOAT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE;
+
+# Load data into table
+LOAD DATA INPATH '/bda/input/employees.csv' INTO TABLE employees;
+
+# View table data
+SELECT * FROM employees;
+
+# Compute statistics
+SELECT COUNT(*) FROM employees;
+SELECT AVG(salary) FROM employees;
+SELECT MIN(age), MAX(age) FROM employees;
+
+# Group by department
+SELECT department, AVG(salary) FROM employees GROUP BY department;
+
+# Create partitioned table
+CREATE TABLE emp_partitioned(
+    emp_id INT, name STRING, age INT, salary FLOAT
+)
+PARTITIONED BY (department STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ',';
+
+# Add partition and load data
+ALTER TABLE emp_partitioned ADD PARTITION (department='IT');
+LOAD DATA INPATH '/bda/input/it_emp.csv' INTO TABLE emp_partitioned PARTITION (department='IT');
+
+# Describe table
+DESCRIBE FORMATTED employees;
+
+# Drop table or database
+DROP TABLE employees;
+DROP DATABASE bda CASCADE;

@@ -1,0 +1,44 @@
+# Start MongoDB server
+mongod --dbpath /data/db
+
+# Start Mongo shell
+mongo
+
+# Show databases
+show dbs
+
+# Create or switch database
+use bda
+
+# Create collection
+db.createCollection("employees")
+
+# Insert single document
+db.employees.insert({emp_id:1, name:"Pranav", dept:"IT", salary:35000})
+
+# Insert multiple documents
+db.employees.insertMany([
+  {emp_id:2, name:"Riya", dept:"HR", salary:42000},
+  {emp_id:3, name:"Amit", dept:"Finance", salary:50000}
+])
+
+# View all documents
+db.employees.find().pretty()
+
+# Query with condition
+db.employees.find({salary:{$gt:40000}})
+
+# Logical AND / OR
+db.employees.find({$or:[{dept:"IT"},{dept:"HR"}]})
+
+# Update record
+db.employees.updateOne({emp_id:1},{$set:{salary:38000}})
+
+# Delete record
+db.employees.deleteOne({emp_id:3})
+
+# Drop collection
+db.employees.drop()
+
+# Drop database
+db.dropDatabase()

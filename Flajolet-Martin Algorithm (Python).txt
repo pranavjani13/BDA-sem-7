@@ -1,0 +1,20 @@
+import hashlib
+import math
+
+def hash_value(x):
+    return bin(int(hashlib.md5(x.encode()).hexdigest(), 16))[2:]
+
+def trailing_zeros(bits):
+    return len(bits) - len(bits.rstrip('0'))
+
+def flajolet_martin(stream):
+    max_zero = 0
+    for item in stream:
+        hv = hash_value(item)
+        tz = trailing_zeros(hv)
+        max_zero = max(max_zero, tz)
+    estimate = 2 ** max_zero
+    return estimate
+
+data = ["apple", "banana", "apple", "orange", "banana", "grape"]
+print("Estimated unique elements:", flajolet_martin(data))

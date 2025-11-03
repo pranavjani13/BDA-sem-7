@@ -1,0 +1,49 @@
+# List databases
+sqoop list-databases \
+--connect jdbc:mysql://localhost:3306/ \
+--username root --password root
+
+# List tables from a database
+sqoop list-tables \
+--connect jdbc:mysql://localhost:3306/employee_db \
+--username root --password root
+
+# Import single table into HDFS
+sqoop import \
+--connect jdbc:mysql://localhost:3306/employee_db \
+--username root --password root \
+--table employees \
+--target-dir /bda/employee_import \
+--m 1
+
+# Import table directly into Hive
+sqoop import \
+--connect jdbc:mysql://localhost:3306/employee_db \
+--username root --password root \
+--table employees \
+--hive-import \
+--create-hive-table \
+--hive-table employee_hive \
+--m 1
+
+# Import all tables from database
+sqoop import-all-tables \
+--connect jdbc:mysql://localhost:3306/employee_db \
+--username root --password root \
+--warehouse-dir /bda/all_tables \
+--m 1
+
+# Export data from HDFS to MySQL
+sqoop export \
+--connect jdbc:mysql://localhost:3306/employee_db \
+--username root --password root \
+--table employees_export \
+--export-dir /bda/employee_import \
+--input-fields-terminated-by ',' \
+--m 1
+
+# Evaluate SQL query
+sqoop eval \
+--connect jdbc:mysql://localhost:3306/employee_db \
+--username root --password root \
+--query "SELECT COUNT(*) FROM employees;"

@@ -1,0 +1,48 @@
+# Check Hadoop version
+hadoop version
+
+# List root directory
+hadoop fs -ls /
+
+# Create a directory in HDFS
+hadoop fs -mkdir /bda
+
+# Create nested directories
+hadoop fs -mkdir -p /bda/input
+
+# Upload file from local to HDFS
+hadoop fs -put sample.txt /bda/input/
+
+# Copy file from local to HDFS (same as put)
+hadoop fs -copyFromLocal sample.txt /bda/input/
+
+# List files in HDFS directory
+hadoop fs -ls /bda/input
+
+# View file content
+hadoop fs -cat /bda/input/sample.txt
+
+# Display last 1KB of file
+hadoop fs -tail /bda/input/sample.txt
+
+# Check disk usage
+hadoop fs -du -h /bda
+
+# Check available space
+hadoop fs -df -h /
+
+# Change replication factor
+hadoop fs -setrep -w 3 /bda/input/sample.txt
+
+# Change file permissions
+hadoop fs -chmod 755 /bda/input/sample.txt
+
+# Change owner and group
+hadoop fs -chown hduser:hadoop /bda/input/sample.txt
+
+# Delete file or directory
+hadoop fs -rm /bda/input/sample.txt
+hadoop fs -rm -r /bda
+
+# Display command help
+hadoop fs -help

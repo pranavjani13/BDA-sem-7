@@ -1,0 +1,25 @@
+# Load library
+library(ggplot2)
+
+# Load data
+data <- read.csv("students.csv")
+
+# Histogram of marks
+ggplot(data, aes(x=marks)) + geom_histogram(binwidth=5, fill="skyblue", color="black")
+
+# Boxplot by department
+ggplot(data, aes(x=dept, y=marks, fill=dept)) + geom_boxplot()
+
+# Scatter plot with regression line
+ggplot(data, aes(x=hours_studied, y=marks)) +
+  geom_point() +
+  geom_smooth(method="lm", col="red")
+
+# Bar plot of counts
+ggplot(data, aes(x=dept)) + geom_bar(fill="orange")
+
+# Faceting example
+ggplot(data, aes(x=marks)) + geom_histogram() + facet_wrap(~dept)
+
+# Save plot
+ggsave("plot.png", width=6, height=4)

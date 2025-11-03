@@ -1,0 +1,30 @@
+# Start Pig in local mode
+pig -x local
+
+# Load data from local or HDFS
+A = LOAD '/bda/input/employees.csv' USING PigStorage(',') 
+AS (emp_id:int, name:chararray, dept:chararray, salary:float);
+
+# View data
+DUMP A;
+
+# Filter records
+B = FILTER A BY salary > 30000;
+
+# Group by department
+C = GROUP A BY dept;
+
+# Compute average salary
+D = FOREACH C GENERATE group, AVG(A.salary);
+
+# Order by salary
+E = ORDER A BY salary DESC;
+
+# Distinct departments
+F = DISTINCT (FOREACH A GENERATE dept);
+
+# Store results in HDFS
+STORE D INTO '/bda/output/avg_salary' USING PigStorage(',');
+
+# Exit Pig
+quit;
